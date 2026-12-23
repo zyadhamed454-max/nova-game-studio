@@ -1,0 +1,18 @@
+name: Build APK
+on:
+  workflow_dispatch:
+    inputs:
+      game_name:
+        description: "Game name"
+        required: true
+        type: string
+      package_name:
+        description: "Android package name"
+        required: true
+        type: string
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: echo "Building ${{ inputs.game_name }} (${{ inputs.package_name }})"
